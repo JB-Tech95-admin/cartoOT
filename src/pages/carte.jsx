@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MapPin, Camera, Layers, Eye, EyeOff, X } from "lucide-react";
+import markerIconPng from "leaflet/dist/images/marker-icon.png";
+import markerShadowPng from "leaflet/dist/images/marker-shadow.png";
 
 // Hooks
 import { useFokontany } from "../hooks/useFokontany";
@@ -46,6 +48,14 @@ import {
 
 // Styles
 import "../assets/styles/ModernStyle.css";
+
+const customIcon = L.icon({
+  iconUrl: markerIconPng,
+  shadowUrl: markerShadowPng,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+});
 
 export default function Carte() {
   const [filter, setFilter] = useState("");
@@ -134,7 +144,7 @@ const handleClick = async (e) => {
     if (markerRef.current) mapRef.current.removeLayer(markerRef.current);
 
     mapRef.current.setView(e.latlng, mapRef.current.getMaxZoom());
-    markerRef.current = L.marker(e.latlng).addTo(mapRef.current);
+    markerRef.current = L.marker(e.latlng, { icon: customIcon }).addTo(mapRef.current);
 
     try {
       // ✅ Interroger les 3 couches via WMS GetFeatureInfo
