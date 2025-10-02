@@ -1,0 +1,139 @@
+.legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  z-index: 1000;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.legend h3,
+.legend-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.legend-line {
+  width: 24px;
+  height: 2px;
+  margin-right: 8px;
+}
+
+/* Couleurs spécifiques pour chaque type de voirie */
+.legend-line.route-nationale { background-color: #f44336; }
+.legend-line.primaire       { background-color: #ff9800; }
+.legend-line.secondaire     { background-color: #4caf50; }
+.legend-line.tertiaire      { background-color: #9c27b0; }
+.legend-line.chemin-fer     { background-color: #000; }
+.legend-line.autre-route    { background-color: #757575; }
+
+.legend-text {
+  font-size: 12px;
+  color: #333;
+}
+
+/* PUDiLegend.css */
+
+/* Bloc global */
+/* Bloc global de la légende */
+.pudi-legend {
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(245, 245, 245, 0.95);
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out;
+
+  /* Scrollable */
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+/* Liste verticale des items */
+.pudi-legend__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque ligne (boîte colorée + texte) */
+.pudi-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Carré/rectangle de couleur */
+.pudi-legend__color-box {
+  width: 20px;
+  height: 12px;
+  border: 1px solid #444;
+  flex-shrink: 0;
+}
+
+/* Variante : zone hachurée */
+.pudi-legend__color-box--pattern {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--pattern-color, #000),
+    var(--pattern-color, #000) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* Variante : ligne type chemin de fer */
+.pudi-legend__line {
+  width: 40px;
+  height: 3px;
+  background: #8B4513; /* couleur brune */
+  border-radius: 2px;
+  border: none;
+}
+
+/* Scrollbar vert clair - Webkit (Chrome, Edge, Safari) */
+.pudi-legend::-webkit-scrollbar {
+  width: 8px;
+}
+
+.pudi-legend::-webkit-scrollbar-track {
+  background: #d9dbd9; /* vert très pâle pour la piste */
+  border-radius: 4px;
+}
+
+.pudi-legend::-webkit-scrollbar-thumb {
+  background: #148714; /* vert clair pour la barre */
+  border-radius: 4px;
+}
+
+.pudi-legend::-webkit-scrollbar-thumb:hover {
+  background: #117a11; /* vert vif au survol */
+}
+
+/* Scrollbar Firefox */
+.pudi-legend {
+  scrollbar-width: thin;
+  scrollbar-color: #c9ccc9 rgba(245, 245, 245, 0.95); /* barre / piste */
+}
