@@ -1,5 +1,7 @@
 import Observatoire from "../assets/images/1631374319530.jpeg";
 import Oatf from "../assets/images/oatf.jpg";
+import PNUD from "../assets/images/Logo-PNUD.webp";
+import Univ from "../assets/images/univ.png";
 
 export const Header = () => (
   <header className="modern-header">
@@ -13,6 +15,8 @@ export const Header = () => (
       </div>
     </div>
     <div className="header-right">
+      <img src={PNUD} alt="Pnud" className="logo-pnud" />
+      <img src={Univ} alt="univ" className="Universite" />
       <img src={Oatf} alt="User" className="user-avatar" />
     </div>
   </header>

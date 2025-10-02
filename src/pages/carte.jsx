@@ -6,6 +6,9 @@ import { MapPin, Camera, Layers, Eye, EyeOff, X } from "lucide-react";
 import markerIconPng from "leaflet/dist/images/marker-icon.png";
 import markerShadowPng from "leaflet/dist/images/marker-shadow.png";
 
+//mouse coordinate
+import MouseCoordinates from "../components/mouseCoordinate";
+
 // Hooks
 import { useFokontany } from "../hooks/useFokontany";
 import { useMapCapture } from "../hooks/useCapture";
@@ -106,7 +109,7 @@ export default function Carte() {
   useEffect(() => {
     if (mapRef.current) return;
 
-    const map = L.map("mapid").setView([-21.453611, 47.085833], 13);
+    const map = L.map("mapid").setView([-21.453611, 47.085833], 12.5);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap",
@@ -417,7 +420,7 @@ const handleClick = async (e) => {
       {/* Conteneur de la carte */}
       <div className="map-container">
         <div id="mapid" className="modern-map" />
-
+        <MouseCoordinates mapRef={mapRef} />
         {/* Overlay de chargement */}
         {isLoading && (
           <div style={{
