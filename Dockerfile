@@ -32,6 +32,7 @@ WORKDIR /usr/share/nginx/html
 COPY --from=builder --chown=101:101 /app/dist .
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+ARG VITE_PORT=4014
 ENV PORT=$VITE_PORT
 EXPOSE $VITE_PORT
 
