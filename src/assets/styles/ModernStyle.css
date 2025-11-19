@@ -567,9 +567,9 @@
 
 .leaflet-control-layers-toggle {
   background: var(--primary) !important;
-  border-radius: 12px !important;
-  width: 40px !important;
-  height: 40px !important;
+  border-radius: 5px !important;
+  width: 10px !important;
+  height: 10px !important;
 }
 
 .leaflet-control-layers label {
