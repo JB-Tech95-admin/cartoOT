@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const BASE_URL = process.env.VITE_API_BASE_URL || "http://localhost:8080";
+const BASE_URL = process.env.VITE_API_BASE_URL || "http://31.220.94.42:5353/";
 
 export default defineConfig({
   plugins: [react()],

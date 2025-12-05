@@ -16,7 +16,7 @@ pipeline {
         VITE_PORT        = '4014'
         VITE_GEOSERVER_URL = '/geoserver/Fianarantsoa'
         VITE_WORKSPACE = 'Fianarantsoa'
-        VITE_API_BASE_URL = 'http://173.249.25.94:8082'
+        VITE_API_BASE_URL = 'http://31.220.94.42:5353'
     }
 
     stages {
